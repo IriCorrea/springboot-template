@@ -1,0 +1,114 @@
+openapi: 3.0.3
+info:
+  title: Spring Boot Template API
+  description: Contrato OpenAPI base para geração de interfaces e DTOs do template Spring Boot REST.
+  version: 0.0.1
+servers:
+  - url: http://localhost:8080
+    description: Ambiente de desenvolvimento local
+tags:
+  - name: Health
+    description: Verificação de disponibilidade da API
+paths:
+  /api/v1/health:
+    get:
+      tags:
+        - Health
+      summary: Verifica o status da aplicação
+      operationId: checkHealth
+      responses:
+        '200':
+          description: Aplicação operacional
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  responses:
+    BadRequest:
+      description: Requisição inválida ou falha de validação
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Recurso não encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Conflito de estado ou violação de unicidade
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    UnprocessableEntity:
+      description: Regra de negócio ou transição de estado inválida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    InternalServerError:
+      description: Erro interno inesperado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+      properties:
+        status:
+          type: string
+          example: UP
+        timestamp:
+          type: string
+          format: date-time
+    ErrorResponse:
+      type: object
+      required:
+        - timestamp
+        - status
+        - error
+        - message
+        - path
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Data e hora do erro em UTC
+        status:
+          type: integer
+          format: int32
+          example: 400
+        error:
+          type: string
+          example: Bad Request
+        message:
+          type: string
+          example: Falha na validação dos campos informados
+        path:
+          type: string
+          example: /api/v1/recursos
+        fieldErrors:
+          type: array
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+    FieldErrorItem:
+      type: object
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          example: email
+        message:
+          type: string
+          example: Formato de e-mail inválido
