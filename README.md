@@ -83,27 +83,38 @@ export DB_PASSWORD="sua_senha_aqui"
 
 Pacote raiz: `oi.github.irianecorrea.springboot_template`
 
+### Estrutura Inicial Existente
+
 ```text
 springboot-template/
-├── .agents/                         # Regras e workflows para o Antigravity
-├── .github/                         # Instruções e prompts para o GitHub Copilot
+├── .agents/                                   # Regras e workflows para o Antigravity
+├── .github/                                   # Instruções e prompts para o GitHub Copilot
 ├── src/
 │   ├── main/
 │   │   ├── java/oi/github/irianecorrea/springboot_template/
-│   │   │   ├── config/              # Configurações (@EnableJpaAuditing, etc.)
-│   │   │   ├── controller/          # Implementações das interfaces *Api geradas
-│   │   │   ├── service/             # Regras de negócio e transações (@Transactional)
-│   │   │   ├── repository/          # Repositórios Spring Data JPA
-│   │   │   ├── domain/              # Entidades JPA (*Entity) isoladas da API
-│   │   │   ├── mapper/              # Mappers MapStruct (@Mapper(componentModel = "spring"))
-│   │   │   └── exception/           # Exceções de negócio e @RestControllerAdvice
+│   │   │   ├── config/
+│   │   │   │   └── JpaAuditingConfig.java     # Habilita JPA Auditing (@EnableJpaAuditing)
+│   │   │   └── SpringbootTemplateApplication.java
 │   │   └── resources/
-│   │       ├── openApi/openapi.yml  # Contrato OpenAPI (fonte única da API)
-│   │       └── application.yaml     # Configurações da aplicação
-│   └── test/                        # Testes unitários e de fatia/integração
-├── GEMINI.md                        # Contexto principal para agentes de IA
-└── pom.xml                          # Dependências e plugins Maven
+│   │       ├── openApi/openapi.yml            # Contrato OpenAPI (fonte única da API)
+│   │       └── application.yaml               # Configurações da aplicação
+│   └── test/
+│       └── java/oi/github/irianecorrea/springboot_template/
+│           └── SpringbootTemplateApplicationTests.java
+├── GEMINI.md                                  # Contexto principal para agentes de IA
+└── pom.xml                                    # Dependências e plugins Maven
 ```
+
+### Convenção de Pacotes (criados sob demanda)
+
+À medida que novos recursos forem implementados (ex.: via `/novo-recurso`), siga esta organização dentro do pacote raiz:
+
+- `controller/` — Implementações das interfaces `*Api` geradas pelo OpenAPI
+- `service/` — Regras de negócio e controle transacional (`@Transactional`)
+- `repository/` — Repositórios Spring Data JPA (`JpaRepository`)
+- `domain/` — Entidades JPA (`*Entity`) isoladas da camada HTTP
+- `mapper/` — Mappers MapStruct (`@Mapper(componentModel = "spring")`)
+- `exception/` — Exceções de negócio e `@RestControllerAdvice`
 
 > **Nota:** As interfaces `oi.github.irianecorrea.springboot_template.api.*` e os DTOs `oi.github.irianecorrea.springboot_template.dto.*` são gerados automaticamente em `target/generated-sources/openapi` durante a fase `generate-sources`. **Nunca edite arquivos gerados manualmente.**
 
